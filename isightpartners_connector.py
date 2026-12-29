@@ -38,7 +38,6 @@ from phantom.base_connector import BaseConnector
 # THIS Connector imports
 from isightpartners_consts import *
 
-
 ARTIFACT_LABEL = "artifact"
 
 # dictionary that contains the comman keys in the container
