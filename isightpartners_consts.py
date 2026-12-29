@@ -35,7 +35,9 @@ ISIGHTPARTNERS_ERR_REPLY_FORMAT = "Invalid format of reply from server"
 ISIGHTPARTNERS_ERR_FROM_SERVER = "From server, error: {error}, description: {description}"
 ISIGHTPARTNERS_ERR_INVALID_HASH = "Unable to detect the type of hash, possibly invalid hash type"
 ISIGHTPARTNERS_ERR_END_TIME_LT_START_TIME = "End time less than start time"
-ISIGHTPARTNERS_ERR_RANGE_MORE_THAN_MAX = "The date range specified exceeds {max_days} days, the maximum allowed number of days."
+ISIGHTPARTNERS_ERR_RANGE_MORE_THAN_MAX = (
+    "The date range specified exceeds {max_days} days, the maximum allowed number of days."
+)
 ISIGHTPARTNERS_MSG_NO_RESULTS = "Search did not return any results"
 ISIGHTPARTNERS_USING_API_URL = "Using api url: {api_url}"
 ISIGHTPARTNERS_MSG_GOT_REPORTS = "Got {number_of_reports} within the time range"
@@ -46,13 +48,17 @@ ISIGHTPARTNERS_ERR_REPORT_FORMAT = "Report format invalid"
 ISIGHTPARTNERS_ERR_SAVE_CONTAINER = "Failed to save container. Response: {response}"
 ISIGHTPARTNERS_USING_TIMERANGE = "Getting reports published between {start_time} and {end_time}"
 ISIGHTPARTNERS_MSG_GETTING_MOST_N_RECENT = "Getting most {number_of_reports} recent reports"
-ISIGHTPARTNERS_MSG_NO_RESULTS_CONTAINER_ID = "The queried container id was not found in the time range"
+ISIGHTPARTNERS_MSG_NO_RESULTS_CONTAINER_ID = (
+    "The queried container id was not found in the time range"
+)
 ISIGHTPARTNERS_MSG_RESULTS_CONTAINER_ID = "Got Reports matching specified container id"
 ISIGHTPARTNERS_SUCC_FILE_ADD_TO_VAULT = "Report file added to vault"
 ISIGHTPARTNERS_MSG_DOWNLOADING_REPORT = "Downloading report pdf"
 ISIGHTPARTNERS_SUCC_GOT_REPORT_DETAILS = "Successfully got report details"
 ISIGHTPARTNERS_MSG_SET_CORRECT_TIME = "\r\nPlease make sure the system time is correct."
-ISIGHTPARTNERS_MSG_SET_CORRECT_TIME += "\r\niSight credentials validation might fail in case the time is misconfigured"
+ISIGHTPARTNERS_MSG_SET_CORRECT_TIME += (
+    "\r\niSight credentials validation might fail in case the time is misconfigured"
+)
 ISIGHTPARTNERS_ERR_JSON_PARSE = "Unable to parse reply as a Json, raw string reply: '{raw_text}'"
 
 ISIGHTPARTNERS_MILLISECONDS_IN_A_DAY = 86400000

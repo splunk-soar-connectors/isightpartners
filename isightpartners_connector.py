@@ -85,7 +85,10 @@ class IsightpartnersConnector(BaseConnector):
         try:
             self._python_version = int(sys.version_info[0])
         except:
-            return self.set_status(phantom.APP_ERROR, "Error occurred while getting the Phantom server's Python major version.")
+            return self.set_status(
+                phantom.APP_ERROR,
+                "Error occurred while getting the Phantom server's Python major version.",
+            )
 
         self._api_key = config[ISIGHTPARTNERS_JSON_API_KEY]
         self._secret = config[ISIGHTPARTNERS_JSON_SECRET]
@@ -117,7 +120,9 @@ class IsightpartnersConnector(BaseConnector):
         if self._python_version < 3:
             hashed = hmac.new(str(self._secret), str(new_data), hashlib.sha256)
         else:
-            hashed = hmac.new(self._secret.encode("utf-8"), new_data.encode("utf-8"), hashlib.sha256)
+            hashed = hmac.new(
+                self._secret.encode("utf-8"), new_data.encode("utf-8"), hashlib.sha256
+            )
         headers = {
             "Accept": accept_header,
             "Accept-Version": "2.0",
@@ -154,9 +159,19 @@ class IsightpartnersConnector(BaseConnector):
         config = self.get_config()
 
         try:
-            r = requests.get(self._api_url + uri, headers=headers, verify=config[phantom.APP_JSON_VERIFY], timeout=DEFAULT_TIMEOUT)
+            r = requests.get(
+                self._api_url + uri,
+                headers=headers,
+                verify=config[phantom.APP_JSON_VERIFY],
+                timeout=DEFAULT_TIMEOUT,
+            )
         except Exception as e:
-            return (action_result.set_status(phantom.APP_ERROR, ISIGHTPARTNERS_ERR_SERVER_CONNECTION, e), resp_json)
+            return (
+                action_result.set_status(
+                    phantom.APP_ERROR, ISIGHTPARTNERS_ERR_SERVER_CONNECTION, e
+                ),
+                resp_json,
+            )
 
         # If 204, don't even bother about parsing the reply
         if r.status_code == 204:
@@ -182,7 +197,8 @@ class IsightpartnersConnector(BaseConnector):
 
             # create the string from the data that we got
             msg_string = ISIGHTPARTNERS_ERR_FROM_SERVER.format(
-                error=message.get("error", "Not specified"), description=message.get("description", "Not specified")
+                error=message.get("error", "Not specified"),
+                description=message.get("description", "Not specified"),
             )
 
             return (action_result.set_status(phantom.APP_ERROR, msg_string), None)
@@ -198,7 +214,9 @@ class IsightpartnersConnector(BaseConnector):
         message["threatscape_info"] = ",".join(message.get("ThreatScape", []))
         published_date = message["publishDate"]
         if published_date:
-            message[ISIGHTPARTNERS_JSON_PUBLISHED_DATE] = time.strftime("%b %d %Y, %H:%M:%S %Z", time.localtime(published_date))
+            message[ISIGHTPARTNERS_JSON_PUBLISHED_DATE] = time.strftime(
+                "%b %d %Y, %H:%M:%S %Z", time.localtime(published_date)
+            )
         action_result.add_data(message)
 
         return
@@ -278,7 +296,9 @@ class IsightpartnersConnector(BaseConnector):
     def _validate_report_id(self, report_id, action_result):
         report_id = str(report_id)
         if report_id in {".", ".."}:
-            return action_result.set_status(phantom.APP_ERROR, "Please provide a valid report ID"), None
+            return action_result.set_status(
+                phantom.APP_ERROR, "Please provide a valid report ID"
+            ), None
 
         return phantom.APP_SUCCESS, quote(report_id, safe="")
 
@@ -402,7 +422,12 @@ class IsightpartnersConnector(BaseConnector):
         config = self.get_config()
 
         try:
-            r = requests.get(self._api_url + endpoint, headers=headers, verify=config[phantom.APP_JSON_VERIFY], timeout=DEFAULT_TIMEOUT)
+            r = requests.get(
+                self._api_url + endpoint,
+                headers=headers,
+                verify=config[phantom.APP_JSON_VERIFY],
+                timeout=DEFAULT_TIMEOUT,
+            )
         except Exception as e:
             self.set_status(phantom.APP_ERROR, ISIGHTPARTNERS_ERR_SERVER_CONNECTION, e)
             self.append_to_message(ISIGHTPARTNERS_ERR_CONNECTIVITY_TEST)
@@ -431,7 +456,8 @@ class IsightpartnersConnector(BaseConnector):
                 message = response["message"]
                 self.append_to_message(
                     ISIGHTPARTNERS_ERR_FROM_SERVER.format(
-                        error=message.get("error", "Not specified"), description=message.get("description", "Not specified")
+                        error=message.get("error", "Not specified"),
+                        description=message.get("description", "Not specified"),
                     )
                 )
 
@@ -440,7 +466,9 @@ class IsightpartnersConnector(BaseConnector):
             self.append_to_message(ISIGHTPARTNERS_ERR_CONNECTIVITY_TEST)
             return self.get_status()
 
-        return self.set_status_save_progress(phantom.APP_SUCCESS, ISIGHTPARTNERS_SUCC_CONNECTIVITY_TEST)
+        return self.set_status_save_progress(
+            phantom.APP_SUCCESS, ISIGHTPARTNERS_SUCC_CONNECTIVITY_TEST
+        )
 
     def _parse_file_node(self, file_node, artifact_id, container_id):
         if not file_node:
@@ -538,7 +566,9 @@ class IsightpartnersConnector(BaseConnector):
         container["data"] = report_details
         ret_val, response, container_id = self.save_container(container)
 
-        self.debug_print(f"save_container returns, value: {ret_val}, reason: {response}, id: {container_id}")
+        self.debug_print(
+            f"save_container returns, value: {ret_val}, reason: {response}, id: {container_id}"
+        )
 
         if not container_id:
             return (phantom.APP_ERROR, container_id)
@@ -600,13 +630,17 @@ class IsightpartnersConnector(BaseConnector):
         # Add all the artifacts except the last one
         for artifact in artifacts[:-1]:
             ret_val, status_string, artifact_id = self.save_artifact(artifact)
-            self.debug_print(f"save_artifact returns, value: {ret_val}, reason: {status_string}, id: {artifact_id}")
+            self.debug_print(
+                f"save_artifact returns, value: {ret_val}, reason: {status_string}, id: {artifact_id}"
+            )
 
         # Get the last one, to be handled separately, the run_automation is to be set to true
         artifact = artifacts[-1]
         artifact["run_automation"] = True
         ret_val, status_string, artifact_id = self.save_artifact(artifact)
-        self.debug_print(f"save_artifact returns, value: {ret_val}, reason: {status_string}, id: {artifact_id}")
+        self.debug_print(
+            f"save_artifact returns, value: {ret_val}, reason: {status_string}, id: {artifact_id}"
+        )
 
         return (phantom.APP_SUCCESS, container_id)
 
@@ -621,18 +655,34 @@ class IsightpartnersConnector(BaseConnector):
         # Get the param values
         start_time = param.get(phantom.APP_JSON_START_TIME)
         end_time = param.get(phantom.APP_JSON_END_TIME)
-        container_count = int(param.get(phantom.APP_JSON_CONTAINER_COUNT, ISIGHTPARTNER_DEFAULT_CONTAINER_COUNT))
-        artifact_count = int(param.get(phantom.APP_JSON_ARTIFACT_COUNT, ISIGHTPARTNER_DEFAULT_ARTIFACT_COUNT))
+        container_count = int(
+            param.get(phantom.APP_JSON_CONTAINER_COUNT, ISIGHTPARTNER_DEFAULT_CONTAINER_COUNT)
+        )
+        artifact_count = int(
+            param.get(phantom.APP_JSON_ARTIFACT_COUNT, ISIGHTPARTNER_DEFAULT_ARTIFACT_COUNT)
+        )
 
         if self.is_poll_now():
             end_time = int(time.mktime(datetime.utcnow().timetuple())) * 1000
-            num_days = int(self.get_app_config().get(ISIGHTPARTNERS_JSON_DEF_NUM_DAYS, ISIGHTPARTNERS_NUMBER_OF_DAYS_BEFORE_ENDTIME))
+            num_days = int(
+                self.get_app_config().get(
+                    ISIGHTPARTNERS_JSON_DEF_NUM_DAYS, ISIGHTPARTNERS_NUMBER_OF_DAYS_BEFORE_ENDTIME
+                )
+            )
             start_time = end_time - (ISIGHTPARTNERS_MILLISECONDS_IN_A_DAY * num_days)
         else:
             curr_epoch_msecs = int(time.mktime(datetime.utcnow().timetuple())) * 1000
             end_time = curr_epoch_msecs if end_time is None else int(end_time)
-            num_days = int(self.get_app_config().get(ISIGHTPARTNERS_JSON_DEF_NUM_DAYS, ISIGHTPARTNERS_NUMBER_OF_DAYS_BEFORE_ENDTIME))
-            start_time = end_time - (ISIGHTPARTNERS_MILLISECONDS_IN_A_DAY * num_days) if start_time is None else int(start_time)
+            num_days = int(
+                self.get_app_config().get(
+                    ISIGHTPARTNERS_JSON_DEF_NUM_DAYS, ISIGHTPARTNERS_NUMBER_OF_DAYS_BEFORE_ENDTIME
+                )
+            )
+            start_time = (
+                end_time - (ISIGHTPARTNERS_MILLISECONDS_IN_A_DAY * num_days)
+                if start_time is None
+                else int(start_time)
+            )
 
         # validate the time
         if end_time < start_time:
@@ -644,7 +694,10 @@ class IsightpartnersConnector(BaseConnector):
         self.debug_print(f"start_time in secs: {start_time} end_time in secs: {end_time}")
 
         if (end_time - start_time) > ISIGHTPARTNERS_MAX_DAYS_SECONDS:
-            return self.set_status(phantom.APP_ERROR, ISIGHTPARTNERS_ERR_RANGE_MORE_THAN_MAX.format(ISIGHTPARTNERS_MAX_DAYS_RANGE))
+            return self.set_status(
+                phantom.APP_ERROR,
+                ISIGHTPARTNERS_ERR_RANGE_MORE_THAN_MAX.format(ISIGHTPARTNERS_MAX_DAYS_RANGE),
+            )
 
         # Progress
         self.save_progress(ISIGHTPARTNERS_USING_API_URL, api_url=self._api_url)
@@ -656,7 +709,9 @@ class IsightpartnersConnector(BaseConnector):
         self.save_progress(phantom.APP_PROG_CONNECTING_TO_ELLIPSES, host)
 
         self.save_progress(
-            ISIGHTPARTNERS_USING_TIMERANGE, start_time=self._get_str_from_epoch(start_time), end_time=self._get_str_from_epoch(end_time)
+            ISIGHTPARTNERS_USING_TIMERANGE,
+            start_time=self._get_str_from_epoch(start_time),
+            end_time=self._get_str_from_epoch(end_time),
         )
 
         endpoint = "/report/index"
@@ -670,7 +725,9 @@ class IsightpartnersConnector(BaseConnector):
             self.save_progress(report_list_action_result.get_message())
             return self.set_status(report_list_action_result.get_status())
 
-        self._parse_response_message(resp_json, ISIGHTPARTNERS_JSON_REPORTS_MATCHED, report_list_action_result)
+        self._parse_response_message(
+            resp_json, ISIGHTPARTNERS_JSON_REPORTS_MATCHED, report_list_action_result
+        )
 
         number_of_reports = report_list_action_result.get_data_size()
 
@@ -680,14 +737,20 @@ class IsightpartnersConnector(BaseConnector):
 
         reports = report_list_action_result.get_data()
 
-        self.save_progress(ISIGHTPARTNERS_MSG_GOT_REPORTS.format(number_of_reports=number_of_reports))
+        self.save_progress(
+            ISIGHTPARTNERS_MSG_GOT_REPORTS.format(number_of_reports=number_of_reports)
+        )
 
         container_id = param.get(phantom.APP_JSON_CONTAINER_ID)
 
         if container_id is None:
             # check if we need to sort things
             if number_of_reports > container_count:
-                self.save_progress(ISIGHTPARTNERS_MSG_GETTING_MOST_N_RECENT.format(number_of_reports=container_count))
+                self.save_progress(
+                    ISIGHTPARTNERS_MSG_GETTING_MOST_N_RECENT.format(
+                        number_of_reports=container_count
+                    )
+                )
                 # need to sort in order to get the latest
                 reports = sorted(reports, key=itemgetter("publishDate"), reverse=True)
 
@@ -711,12 +774,19 @@ class IsightpartnersConnector(BaseConnector):
                 continue
 
             self.save_progress(
-                ISIGHTPARTNERS_MSG_GETTING_REPORT.format(report_id=report_id, published_on=self._get_str_from_epoch(report.get("publishDate")))
+                ISIGHTPARTNERS_MSG_GETTING_REPORT.format(
+                    report_id=report_id,
+                    published_on=self._get_str_from_epoch(report.get("publishDate")),
+                )
             )
 
             ret_val = self._get_report_details(report_id, report_action_result)
             if phantom.is_fail(ret_val):
-                self.save_progress(ISIGHTPARTNERS_ERR_GETTING_REPORT.format(report_id=report_id, error_str=report_action_result.get_message()))
+                self.save_progress(
+                    ISIGHTPARTNERS_ERR_GETTING_REPORT.format(
+                        report_id=report_id, error_str=report_action_result.get_message()
+                    )
+                )
                 continue
 
             report_data = report_action_result.get_data()
@@ -770,9 +840,16 @@ class IsightpartnersConnector(BaseConnector):
         config = self.get_config()
 
         try:
-            r = requests.get(self._api_url + uri, headers=headers, verify=config[phantom.APP_JSON_VERIFY], timeout=DEFAULT_TIMEOUT)
+            r = requests.get(
+                self._api_url + uri,
+                headers=headers,
+                verify=config[phantom.APP_JSON_VERIFY],
+                timeout=DEFAULT_TIMEOUT,
+            )
         except Exception as e:
-            return action_result.set_status(phantom.APP_ERROR, ISIGHTPARTNERS_ERR_SERVER_CONNECTION, e)
+            return action_result.set_status(
+                phantom.APP_ERROR, ISIGHTPARTNERS_ERR_SERVER_CONNECTION, e
+            )
 
         if r.status_code == 204:
             return action_result.set_status(phantom.APP_SUCCESS, ISIGHTPARTNERS_MSG_NO_RESULTS)
@@ -789,7 +866,8 @@ class IsightpartnersConnector(BaseConnector):
                 if "message" in response:
                     message = response["message"]
                     msg_string = ISIGHTPARTNERS_ERR_FROM_SERVER.format(
-                        error=message.get("error", "Not specified"), description=message.get("description", "Not specified")
+                        error=message.get("error", "Not specified"),
+                        description=message.get("description", "Not specified"),
                     )
             else:
                 msg_string = self._normalize_reply(r.text)
@@ -805,12 +883,20 @@ class IsightpartnersConnector(BaseConnector):
             with open(file_path, "wb") as f:
                 f.write(r.content)
 
-            self._move_file_to_vault(container_id, os.path.getsize(file_path), ISIGHTPARTNER_REPORT_FILE_TYPE, file_path, action_result)
+            self._move_file_to_vault(
+                container_id,
+                os.path.getsize(file_path),
+                ISIGHTPARTNER_REPORT_FILE_TYPE,
+                file_path,
+                action_result,
+            )
             shutil.rmtree(temp_dir)
 
         return phantom.APP_SUCCESS
 
-    def _move_file_to_vault(self, container_id, file_size, type_str, local_file_path, action_result):
+    def _move_file_to_vault(
+        self, container_id, file_size, type_str, local_file_path, action_result
+    ):
         self.save_progress(phantom.APP_PROG_ADDING_TO_VAULT)
 
         # lets move the data into the vault
@@ -826,15 +912,22 @@ class IsightpartnersConnector(BaseConnector):
 
         file_name = os.path.basename(local_file_path)
         success, message, vault_id = ph_rules.vault_add(
-            file_location=local_file_path, container=container_id, file_name=file_name, metadata=vault_details
+            file_location=local_file_path,
+            container=container_id,
+            file_name=file_name,
+            metadata=vault_details,
         )
 
         if success:
             vault_details[phantom.APP_JSON_VAULT_ID] = vault_id
             vault_details[phantom.APP_JSON_NAME] = file_name
-            action_result.set_status(phantom.APP_SUCCESS, ISIGHTPARTNERS_SUCC_FILE_ADD_TO_VAULT, vault_id=vault_id)
+            action_result.set_status(
+                phantom.APP_SUCCESS, ISIGHTPARTNERS_SUCC_FILE_ADD_TO_VAULT, vault_id=vault_id
+            )
         else:
-            self.debug_print(f"Error Adding file to vault: success={success}, message={message}, vault_id={vault_id}")
+            self.debug_print(
+                f"Error Adding file to vault: success={success}, message={message}, vault_id={vault_id}"
+            )
             action_result.set_status(phantom.APP_ERROR, phantom.APP_ERR_FILE_ADD_TO_VAULT)
             action_result.append_to_message(f". {message}")
 
