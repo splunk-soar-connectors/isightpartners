@@ -4,7 +4,7 @@ Publisher: Splunk Community <br>
 Connector Version: 3.1.0 <br>
 Product Vendor: iSight Partners <br>
 Product Name: ThreatScape <br>
-Minimum Product Version: 5.1.0
+Minimum Product Version: 7.0.0
 
 This app integrates with iSight Partners' ThreatScape product to pull campaign reports and provide hunting capabilities
 
