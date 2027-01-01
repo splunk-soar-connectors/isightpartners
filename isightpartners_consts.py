@@ -1,4 +1,4 @@
-# File: isightpartners_consts.py
+# This source file is isightpartners_consts.py.
 #
 # Copyright (c) 2014-2026 Splunk Inc.
 #

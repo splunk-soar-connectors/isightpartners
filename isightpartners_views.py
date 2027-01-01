@@ -1,4 +1,4 @@
-# File: isightpartners_views.py
+# This source file is isightpartners_views.py.
 #
 # Copyright (c) 2014-2026 Splunk Inc.
 #

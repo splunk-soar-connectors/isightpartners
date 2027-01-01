@@ -1,4 +1,4 @@
-# File: isightpartners_connector.py
+# This source file is isightpartners_connector.py.
 #
 # Copyright (c) 2014-2026 Splunk Inc.
 #
