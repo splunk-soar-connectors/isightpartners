@@ -83,7 +83,7 @@ class IsightpartnersConnector(BaseConnector):
 
         try:
             self._python_version = int(sys.version_info[0])
-        except:
+        except BaseException:
             return self.set_status(
                 phantom.APP_ERROR,
                 "Error occurred while getting the Phantom server's Python major version.",
@@ -446,7 +446,7 @@ class IsightpartnersConnector(BaseConnector):
 
         try:
             response = r.json()
-        except:
+        except BaseException:
             self.set_status(phantom.APP_ERROR, "Reply not a valid JSON")
             self.append_to_message(consts.ISIGHTPARTNERS_ERR_CONNECTIVITY_TEST)
             return self.get_status()
@@ -542,7 +542,7 @@ class IsightpartnersConnector(BaseConnector):
         # get the list of products
         try:
             products = report_details["ThreatScape"]["product"]
-        except:
+        except BaseException:
             return False
 
         if not products:
@@ -881,7 +881,7 @@ class IsightpartnersConnector(BaseConnector):
             if content_type.find("json") != -1:
                 try:
                     response = r.json()
-                except:
+                except BaseException:
                     response = {}
 
                 if "message" in response:
@@ -984,7 +984,7 @@ class IsightpartnersConnector(BaseConnector):
 if __name__ == "__main__":
     try:
         import simplejson as json
-    except:
+    except BaseException:
         pass
     import pudb
 
